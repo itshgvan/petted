@@ -1,0 +1,9 @@
+---
+import Navigation from './Navigation.astro';
+import { footerNav, social, url } from '../data/site';
+---
+<footer class="footer">
+  <img src={url('assets/logo/logo.png')} alt="Petted Pet Memorial Service" width="300" height="120" loading="lazy">
+  <p>{social.map(s => <a href={s.href} aria-label={s.name}>{s.icon}</a>)}</p>
+  <nav><Navigation items={footerNav} /></nav>
+</footer>

@@ -1,0 +1,9 @@
+---
+import Base from '../layouts/Base.astro';
+import Polaroid from '../components/Polaroid.astro';
+import ContactForm from '../components/ContactForm.astro';
+import { contact } from '../data/site';
+---
+<Base title="Contact"><section class="center"><h1 class="title" style="--c:#ead9ff">Contact</h1></section>
+  <section class="split"><div class="paper photo-card"><Polaroid name="contact" tilt={0} eager /><p>☎ {contact.phone}</p><p>▤ {contact.website}</p></div>
+  <ContactForm /></section></Base>

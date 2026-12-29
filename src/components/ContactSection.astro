@@ -1,0 +1,10 @@
+---
+import { contact, img, url } from '../data/site';
+---
+<section class="contact-us" style={`--torn:url(${url('assets/backgrounds/torn.jpg')})`}>
+  <div class="stage"><div class="sheet"></div>
+    <img class="l" src={img('deco-friends')} alt="" loading="lazy"><img class="r" src={img('deco-bird')} alt="" loading="lazy">
+    <div class="mid"><h2 class="title">Contact Us</h2>
+      <a style="--c:#fff8c2" href={`tel:${contact.tel}`}>{contact.phone}</a>
+      <a style="--c:#cfeaff" href={contact.url}>{contact.website}</a></div></div>
+</section>

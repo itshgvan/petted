@@ -1,0 +1,9 @@
+---
+import Base from '../../layouts/Base.astro';
+import PackageCard from '../../components/PackageCard.astro';
+import ContactSection from '../../components/ContactSection.astro';
+import { packageIntro } from '../../data/content';
+import { products } from '../../data/products';
+---
+<Base title="Package"><section class="center"><h1 class="title" style="--c:#cfeaff">Package</h1><p>{packageIntro}</p>
+  <div class="list">{products.map((p, i) => <PackageCard p={p} i={i} full />)}</div></section><ContactSection /></Base>

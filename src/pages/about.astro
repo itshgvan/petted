@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import Polaroid from '../components/Polaroid.astro';
+import ContactSection from '../components/ContactSection.astro';
+import { aboutText, story } from '../data/content';
+import { url } from '../data/site';
+---
+<Base title="About Us">
+  <section class="collage" style={`--grass:url(${url('assets/backgrounds/grass.jpg')})`}>
+    <Polaroid name="rabbit" tilt={12} eager />
+    <div class="paper clip"><h1 class="title" style="--c:#fff8c2">About Us</h1><p class="justify">{aboutText}</p></div>
+    <div><Polaroid name="corgi" tilt={-4} deco="pin" eager /><Polaroid name="hamster" tilt={12} deco="clip" eager /></div>
+  </section>
+  {story.map((s, i) => <section class={`paper split holes ${i === 1 ? 'flip' : ''}`}>
+    <Polaroid name={s.photo} deco={i === 2 ? 'clip' : 'pin'} />
+    <div><h2 class="title" style={`--c:${s.color}`}>{s.title}</h2>{s.text.map(t => <p class="justify">{t}</p>)}</div></section>)}
+  <ContactSection /></Base>

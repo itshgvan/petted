@@ -1,0 +1,4 @@
+---
+const { title, text, color, icon, i } = Astro.props;
+---
+<li class="journey paper clip" style={`--a:${color};--tilt:${[0, -4, 3, 0][i]}deg`}><h3>{title}</h3><p>{text}</p><span aria-hidden="true">{icon}</span></li>

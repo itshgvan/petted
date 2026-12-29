@@ -1,0 +1,10 @@
+---
+import { url } from '../data/site';
+const { items } = Astro.props;
+const here = Astro.url.pathname.replace(/\/?$/, '/');
+---
+{items.map((i: any) => {
+  const h = url(i.href);
+  const on = i.href === '' ? here === h : i.href !== '#' && here.startsWith(h);
+  return <a href={h} aria-current={on ? 'page' : undefined}>{i.label}</a>;
+})}

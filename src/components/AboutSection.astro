@@ -1,0 +1,6 @@
+---
+import Polaroid from './Polaroid.astro';
+import { aboutText } from '../data/content';
+---
+<section class="paper split holes"><Polaroid name="about-cat" tilt={-2} />
+  <div><h2 class="title" style="--c:#fff8c2">About Us</h2><p class="justify">{aboutText}</p></div></section>

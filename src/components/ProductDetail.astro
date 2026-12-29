@@ -1,0 +1,21 @@
+---
+import Polaroid from './Polaroid.astro';
+import { url } from '../data/site';
+import { rich, weights, seeds, type Product } from '../data/products';
+const { p } = Astro.props as { p: Product };
+const groups = [{ name: 'weight', label: 'Cân Nặng của bé:', options: weights }, { name: 'seed', label: 'Chọn Hạt Giống:', options: seeds }];
+---
+<nav class="crumbs"><a href={url()}>Trang chủ</a> › <a href={url('package/')}>Products</a> › <span>{p.crumb}</span></nav>
+<section class="split detail" style={`--c:${p.color};--a:${p.accent}`}>
+  <Polaroid name={`${p.photo}-detail`} alt={p.title} eager />
+  <div><span class="badge right">{p.badge}</span><h1 class="title">{p.title}</h1>
+    <p>{p.summary}</p><ul>{p.bullets.map(b => <li set:html={rich(b)} />)}</ul>
+    {groups.map(g => <fieldset><legend>{g.label}</legend>{g.options.map((o, i) => <label><input type="radio" name={g.name} checked={i === 0}><span>{o}</span></label>)}</fieldset>)}
+    <p class="price">{p.price}</p>
+    <a class="btn" href={url('contact/')}>Bỏ Giỏ Hàng</a> <a class="btn yellow" href={url('contact/')}>Đặt Ngay</a></div>
+</section>
+<section class="info"><h2>Thông tin chi tiết</h2><h3>Mô tả mở đầu:</h3>
+  <blockquote><em>{p.quote}</em> {p.rest}</blockquote><h3>{p.heading}</h3>
+  <ul>{p.details.map(d => typeof d === 'string' ? <li set:html={rich(d)} />
+    : <li><Fragment set:html={rich(d.t)} /><ul>{d.sub.map(s => <li set:html={rich(s)} />)}</ul></li>)}</ul>
+</section>

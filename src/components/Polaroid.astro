@@ -1,0 +1,5 @@
+---
+import { img } from '../data/site';
+const { name, alt = '', tilt = -3, deco = '', eager = false } = Astro.props;
+---
+<figure class={`polaroid ${deco}`} style={`--tilt:${tilt}deg`}><img src={img(name)} alt={alt} loading={eager ? 'eager' : 'lazy'}></figure>

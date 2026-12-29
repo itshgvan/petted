@@ -1,0 +1,16 @@
+---
+import Polaroid from './Polaroid.astro';
+import { url } from '../data/site';
+import { rich, type Product } from '../data/products';
+interface Props { p: Product; full?: boolean; i: number }
+const { p, full = false, i } = Astro.props;
+---
+<article class={`card paper ${full ? 'split' : ''}`} style={`--c:${p.color};--a:${p.accent};--tilt:${[-2, 0, 3][i]}deg`}>
+  <Polaroid name={p.photo} tilt={0} />
+  <div><h3 class="title">{full ? p.listTitle : p.homeTitle}</h3><p>{p.summary}</p>
+    {full && <ul>{p.bullets.map(b => <li set:html={rich(b)} />)}</ul>}
+    <span class="badge">{full ? p.listBadge : p.homeBadge}</span>
+    {full ? <a class="btn" href={url(`package/${p.slug}/`)}>Chi Tiết →</a>
+      : <a class="cover" href={url(`package/${p.slug}/`)} aria-label={p.homeTitle}></a>}
+  </div>
+</article>

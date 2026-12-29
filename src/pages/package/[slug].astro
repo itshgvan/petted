@@ -1,0 +1,9 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProductDetail from '../../components/ProductDetail.astro';
+import ContactSection from '../../components/ContactSection.astro';
+import { products } from '../../data/products';
+export const getStaticPaths = () => products.map(p => ({ params: { slug: p.slug }, props: { p } }));
+const { p } = Astro.props;
+---
+<Base title={p.title} description={p.summary}><ProductDetail p={p} /><ContactSection /></Base>

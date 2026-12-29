@@ -1,0 +1,10 @@
+---
+import Navigation from './Navigation.astro';
+import { nav, url } from '../data/site';
+---
+<header class="header">
+  <details class="menu"><summary aria-label="Menu">☰</summary><nav><Navigation items={nav} /></nav></details>
+  <nav class="desktop"><Navigation items={nav} /></nav>
+  <a href={url()}><img src={url('assets/logo/logo.png')} alt="Petted Pet Memorial Service" width="180" height="72"></a>
+  <div class="icons" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></svg><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="9" r="3"/><path d="M6 18q6-7 12 0"/></svg><svg viewBox="0 0 24 24"><path d="M2 3h3l3 12h10l3-8H6"/><circle cx="9" cy="20" r="1"/><circle cx="17" cy="20" r="1"/></svg></div>
+</header>

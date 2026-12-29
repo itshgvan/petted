@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import AboutSection from '../components/AboutSection.astro';
+import PackageCard from '../components/PackageCard.astro';
+import JourneyCard from '../components/JourneyCard.astro';
+import ContactSection from '../components/ContactSection.astro';
+import { journey, packageIntro } from '../data/content';
+import { products } from '../data/products';
+import { url } from '../data/site';
+---
+<Base title="Home"><Hero /><AboutSection />
+  <section class="center"><h2 class="title" style="--c:#cfeaff">Package</h2><p>{packageIntro}</p>
+    <div class="grid three">{products.map((p, i) => <PackageCard p={p} i={i} />)}</div></section>
+  <ol class="meadow torn grid two" style={`background-image:url(${url('assets/backgrounds/meadow.jpg')})`}>{journey.map((j, i) => <JourneyCard {...j} i={i} />)}</ol>
+  <ContactSection /></Base>
